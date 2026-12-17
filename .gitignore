@@ -9,3 +9,11 @@ wheels/
 # Virtual environments
 .env
 .venv
+
+# User-provided inputs and generated reports
+resumes/
+jd.txt
+output/
+
+# Local test data
+test_data/

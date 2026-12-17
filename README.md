@@ -1,76 +1,29 @@
-# AI Resume Parser & Candidate Ranking System
 
-An AI-powered Resume Parser and Candidate Ranking System built using Python, Groq LLMs, Pydantic, and document parsing libraries.
+# AI Resume Screening
 
-The application extracts structured candidate information from resumes, parses job descriptions, evaluates candidate-job fit, and ranks applicants based on skills, education, and experience requirements.
+An AI-assisted resume screening and candidate comparison tool that evaluates PDF and DOCX resumes against a job description using the Groq API.
 
----
+It extracts candidate information, identifies matching and missing skills, assesses relevant experience, and generates ranked candidate reports.
+
+**Important:** This tool provides decision support, not automated hiring decisions. All evaluations require independent human review.
 
 ## Features
 
-- Parse resumes from PDF and DOCX files
-- Extract structured candidate information using LLMs
-- Parse job descriptions into a structured format
-- Match candidates against job requirements
-- Generate candidate-job fit scores
-- Rank candidates based on relevance
-- Identify matching and missing skills
-- Support evaluation of multiple resumes
+- PDF and DOCX resume parsing.
+- Job description extraction using an LLM.
+- Structured candidate information extraction.
+- Required and preferred skill comparison.
+- Assessment of professional, internship, and project experience.
+- LLM-generated candidate match scores.
+- Ranked candidate reports in JSON, CSV, and Markdown.
+- Evidence-based evaluation with human oversight.
 
----
+## Requirements
 
-## Tech Stack
-
-- Python 3.10
-- Groq API (LLM)
-- Pydantic
-- PyPDF2
-- python-docx
-- python-dotenv
-- uv
-
----
-
-## Project Architecture
-
-```text
-resume_parser/
-│
-├── main.py                # Application entry point
-├── resume_parser.py       # Resume parsing and candidate matching logic
-├── pyproject.toml         # Project configuration and dependencies
-├── uv.lock                # Dependency lock file
-├── README.md              # Project documentation
-├── .gitignore             # Git ignore rules
-└── .python-version        # Python version specification
-```
-
-### Runtime Input Structure
-
-Before running the application, create the following files and folders:
-
-```text
-project_root/
-│
-├── resumes/
-│   ├── candidate1.pdf
-│   ├── candidate2.pdf
-│   └── candidate3.docx
-│
-├── jd.txt
-│
-└── resume_parser/
-    ├── main.py
-    ├── resume_parser.py
-    └── ...
-```
-
-- `resumes/` contains candidate resumes.
-- `jd.txt` contains the job description to evaluate candidates against.
-
-> Note: The `resumes/` directory and resume files are not included in this repository to avoid sharing personal information.
-
----
+- Python 3.10+
+- Groq API key
+- PDF or DOCX resumes
+- Job description in a text file
 
 ## Installation
 
@@ -81,137 +34,112 @@ git clone https://github.com/shirshak-18/ai_resume_parser.git
 cd ai_resume_parser
 ```
 
-Create a virtual environment:
+Create and activate a virtual environment:
 
 ```bash
-uv venv --python 3.10.12
-```
-
-Activate it:
-
-### Linux/macOS
-
-```bash
+python -m venv .venv
 source .venv/bin/activate
-```
-
-### Windows
-
-```powershell
-.venv\Scripts\activate
 ```
 
 Install dependencies:
 
 ```bash
-uv sync
+pip install -r requirements.txt
 ```
 
----
+## API Configuration
 
-## Environment Variables
+Set your Groq API key as an environment variable:
 
-Create a `.env` file in the project root:
-
-```env
-GROQ_API_KEY=your_api_key_here
+```bash
+export GROQ_API_KEY="your_api_key"
 ```
 
----
+Never commit API keys or include them in shared reports.
 
 ## Usage
 
-1. Create a `resumes/` directory.
-2. Place candidate resumes (`.pdf` or `.docx`) inside it.
-3. Create a `jd.txt` file containing the job description.
-4. Run:
+Prepare your files:
+
+```text
+project/
+├── job_description.txt
+└── resumes/
+    ├── candidate_1.pdf
+    ├── candidate_2.docx
+    └── candidate_3.pdf
+```
+
+Run the screening pipeline:
 
 ```bash
-python main.py
+python scripts/main.py \
+  --jd job_description.txt \
+  --resumes resumes/ \
+  --output output/
 ```
 
-The application will:
+## Generated Reports
 
-1. Parse the job description
-2. Parse candidate resumes
-3. Extract structured candidate information
-4. Evaluate candidate-job fit
-5. Generate match scores
-6. Rank candidates from best to worst match
+The tool generates three reports:
 
----
+| File | Description |
+|---|---|
+| `ranked_candidates.json` | Structured candidate evaluations |
+| `ranked_candidates.csv` | Spreadsheet-friendly candidate ranking |
+| `report.md` | Readable candidate comparison report |
 
-## Example Workflow
+## Evaluation Criteria
+
+Candidates are evaluated using:
+
+- Required skills.
+- Preferred skills.
+- Relevant professional experience.
+- Internship experience.
+- Academic and personal projects.
+- Explicit education requirements.
+- Evidence supporting each qualification.
+
+The overall score is generated by an LLM. There is no fixed mathematical weighting formula, and scores are not statistically calibrated probabilities.
+
+See [`references/scoring_guidelines.md`](references/scoring_guidelines.md) for further details.
+
+## Privacy and Security
+
+Resume contents and job descriptions are sent to the Groq API for processing.
+
+Before processing candidate information, ensure you have appropriate authorization and permission to share it with the API provider.
+
+- Execution takes place on the user's machine.
+- Candidate information is transmitted to Groq for LLM processing.
+- API credentials should be stored securely.
+- Resume contents are treated as untrusted input.
+- Protected characteristics must not influence evaluations.
+- Generated reports should only be shared with authorized users.
+
+## Project Structure
 
 ```text
-Job Description
-       │
-       ▼
-  LLM Extraction
-       │
-       ▼
- Structured JD
-       │
-       ▼
-Resume Parsing
-       │
-       ▼
-Candidate Profiles
-       │
-       ▼
-Matching Engine
-       │
-       ▼
-Scoring & Ranking
+ai-resume-screening/
+├── SKILL.md
+├── README.md
+├── requirements.txt
+├── pyproject.toml
+├── uv.lock
+├── scripts/
+│   ├── main.py
+│   └── resume_parser.py
+└── references/
+    └── scoring_guidelines.md
 ```
 
----
+## AI Agent Skill
 
-## Example Output
+This repository also includes `SKILL.md`, which provides instructions for compatible AI coding agents to operate the resume-screening workflow.
 
-```text
-Candidate: John Doe
-Score: 87
+## Disclaimer
 
-Matching Skills:
-- Python
-- SQL
-- Machine Learning
+This project is an experimental AI-assisted screening tool.
 
-Missing Skills:
-- AWS
-
-Verdict:
-Strong Match
-```
-
----
-
-## Challenges Solved
-
-- Extracting structured information from unstructured resumes
-- Parsing both PDF and DOCX formats
-- Designing reliable prompts for LLM-based extraction
-- Matching candidate skills against job requirements
-- Ranking candidates automatically based on relevance
-- Converting natural language job descriptions into machine-readable data
-
----
-
-## Future Improvements
-
-- Streamlit/Web dashboard
-- Resume upload interface
-- Batch processing of large candidate pools
-- Advanced scoring algorithms
-- Interview recommendation engine
-- Candidate analytics and reporting
-
----
-
-## Author
-
-**Shirshak Dixit**
-
-- GitHub: https://github.com/shirshak-18
-- Portfolio: https://shirshak-18.github.io/Portfolio/
+LLM-generated scores and assessments may contain errors, inconsistencies, or biases. They must not be used as the sole basis for employment decisions. A qualified human reviewer must independently assess candidates.
